@@ -4,8 +4,8 @@ import com.example.lr11mobpri.domain.model.Note
 import com.example.lr11mobpri.domain.repository.NoteRepository
 import javax.inject.Inject
 
-class DeleteNoteUseCase @Inject constructor(
+open class DeleteNoteUseCase @Inject constructor(
     private val repository: NoteRepository
 ) {
-    suspend operator fun invoke(note: Note): Result<Unit> = repository.deleteNote(note)
+    open suspend operator fun invoke(note: Note): Result<Unit> = repository.deleteNote(note)
 }
